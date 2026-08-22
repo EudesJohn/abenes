@@ -140,7 +140,7 @@ export default function Footer() {
             © {currentYear} ABENES SARL. Tous droits réservés.
           </p>
           <p className="text-white/40 text-sm flex items-center gap-1">
-            Fait avec <Heart size={14} className="text-red-400 fill-red-400" /> au Bénin
+            Fait par Eudes Johnson
           </p>
         </div>
       </div>
