@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChevronLeft, ChevronRight, Phone, Mail, Share2, Printer, AlertCircle } from 'lucide-react';
-import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
+import { FadeIn } from '../components/AnimatedSection';
 import ProductCard from '../components/ProductCard';
 import { getProductBySlug, getAllProducts } from '../data/products';
 
@@ -15,7 +15,7 @@ export default function ProductDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+          <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
             <AlertCircle size={40} className="text-gray-400" />
           </div>
           <h1 className="text-2xl font-bold mb-4">Produit non trouvé</h1>
@@ -37,7 +37,7 @@ export default function ProductDetail() {
       exit={{ opacity: 0 }}
     >
       {/* Breadcrumb */}
-      <div className="bg-gray-50 py-4 border-b border-gray-100">
+      <div className="bg-slate-50 py-4 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-sm text-gray-500">
             <Link to="/" className="hover:text-accent transition-colors">Accueil</Link>
@@ -61,7 +61,7 @@ export default function ProductDetail() {
             <FadeIn direction="left">
               <div className="space-y-4">
                 {/* Main Image */}
-                <div className="relative aspect-square rounded-3xl overflow-hidden bg-gray-50 group">
+                <div className="relative aspect-square rounded-[2rem] overflow-hidden bg-slate-50 group shadow-soft">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={selectedImage}
@@ -81,14 +81,14 @@ export default function ProductDetail() {
                       <button
                         aria-label="Image précédente"
                         onClick={() => setSelectedImage(prev => prev > 0 ? prev - 1 : images.length - 1)}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white cursor-pointer"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-soft opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white cursor-pointer"
                       >
                         <ChevronLeft size={20} />
                       </button>
                       <button
                         aria-label="Image suivante"
                         onClick={() => setSelectedImage(prev => prev < images.length - 1 ? prev + 1 : 0)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white cursor-pointer"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-soft opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white cursor-pointer"
                       >
                         <ChevronRight size={20} />
                       </button>
@@ -122,7 +122,7 @@ export default function ProductDetail() {
             <FadeIn direction="right">
               <div className="space-y-6">
                 <div>
-                  <span className="inline-block bg-accent/10 text-accent text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+                  <span className="inline-block bg-accent/10 text-accent text-xs font-semibold px-4 py-2 rounded-2xl mb-4">
                     {product.subcategory.name}
                   </span>
                   <h1 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
@@ -160,10 +160,10 @@ export default function ProductDetail() {
                 {/* Share */}
                 <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
                   <span className="text-sm text-gray-500">Partager :</span>
-                  <button aria-label="Partager le produit" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer">
+                  <button aria-label="Partager le produit" className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer">
                     <Share2 size={16} />
                   </button>
-                  <button aria-label="Imprimer la page" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer">
+                  <button aria-label="Imprimer la page" className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer">
                     <Printer size={16} />
                   </button>
                 </div>
@@ -175,7 +175,7 @@ export default function ProductDetail() {
 
       {/* Related Products */}
       {allProducts.length > 0 && (
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-slate-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn>
               <h2 className="font-heading text-3xl font-bold text-primary mb-10">

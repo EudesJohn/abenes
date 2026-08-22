@@ -81,7 +81,7 @@ export default function Contact() {
                     { icon: MapPin, label: 'Adresse', value: 'Cotonou Zogbo C/1881\n06BP1280, Bénin', href: null },
                   ].map((info, i) => (
                     <div key={i} className="flex items-start gap-4 group">
-                      <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors duration-300">
+                      <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent transition-colors duration-300 shadow-sm">
                         <info.icon size={20} className="text-accent group-hover:text-white transition-colors duration-300" />
                       </div>
                       <div>
@@ -100,28 +100,28 @@ export default function Contact() {
 
                 {/* Team photos */}
                 <div className="grid grid-cols-2 gap-4 pt-4">
-                  <div className="rounded-2xl overflow-hidden">
+                  <div className="rounded-2xl overflow-hidden shadow-soft">
                     <img
                       src="/images/WhatsApp-Image-2024-12-13-at-23.54.49-1-1024x683.jpeg"
                       alt="Équipe ABENES"
                       className="w-full h-32 object-cover hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="rounded-2xl overflow-hidden">
+                  <div className="rounded-2xl overflow-hidden shadow-soft">
                     <img
                       src="/images/WhatsApp-Image-2024-12-13-at-23.54.50-1024x620.jpeg"
                       alt="Équipe ABENES"
                       className="w-full h-32 object-cover hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="rounded-2xl overflow-hidden">
+                  <div className="rounded-2xl overflow-hidden shadow-soft">
                     <img
                       src="/images/WhatsApp-Image-2024-12-13-at-23.54.51-1024x683.jpeg"
                       alt="Équipe ABENES"
                       className="w-full h-32 object-cover hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="rounded-2xl overflow-hidden">
+                  <div className="rounded-2xl overflow-hidden shadow-soft">
                     <img
                       src="/images/WhatsApp-Image-2024-12-13-at-23.54.52-1024x576.jpeg"
                       alt="Équipe ABENES"
@@ -134,7 +134,7 @@ export default function Contact() {
 
             {/* Form */}
             <FadeIn direction="right" className="lg:col-span-3">
-              <div className="bg-gray-50 rounded-3xl p-8 md:p-10 border border-gray-100">
+              <div className="bg-slate-50 rounded-[2rem] p-8 md:p-10 border border-gray-100 shadow-soft">
                 <h3 className="font-heading text-2xl font-bold text-primary mb-6">
                   Envoyez-nous un message
                 </h3>
@@ -145,7 +145,7 @@ export default function Contact() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-12"
                   >
-                    <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center mx-auto mb-4">
                       <CheckCircle size={32} className="text-green-500" />
                     </div>
                     <h4 className="text-xl font-semibold text-gray-800 mb-2">Message envoyé !</h4>
@@ -162,7 +162,7 @@ export default function Contact() {
                           required
                           value={formData.name}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 bg-white rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                          className="input-premium"
                           placeholder="Votre nom"
                         />
                       </div>
@@ -174,7 +174,7 @@ export default function Contact() {
                           required
                           value={formData.email}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 bg-white rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                          className="input-premium"
                           placeholder="votre@email.com"
                         />
                       </div>
@@ -187,7 +187,7 @@ export default function Contact() {
                           name="phone"
                           value={formData.phone}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 bg-white rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                          className="input-premium"
                           placeholder="+229 XX XX XX XX"
                         />
                       </div>
@@ -199,7 +199,7 @@ export default function Contact() {
                           required
                           value={formData.subject}
                           onChange={handleChange}
-                          className="w-full px-4 py-3 bg-white rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                          className="input-premium"
                           placeholder="Sujet de votre message"
                         />
                       </div>
@@ -212,7 +212,7 @@ export default function Contact() {
                         rows={5}
                         value={formData.message}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 bg-white rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm resize-none"
+                        className="input-premium resize-none"
                         placeholder="Décrivez votre besoin..."
                       />
                     </div>
@@ -232,7 +232,7 @@ export default function Contact() {
       </section>
 
       {/* Map placeholder */}
-      <section className="h-96 bg-gray-200 relative">
+      <section className="h-96 bg-gray-200 relative rounded-t-[2rem] mx-4 sm:mx-6 lg:mx-8 mb-4 overflow-hidden">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.0!2d2.35!3d6.37!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjInMDAuMCJOIDDCsDIxJzAwLjAiRQ!5e0!3m2!1sfr!2sbj!4v1"
           width="100%"
@@ -242,6 +242,7 @@ export default function Contact() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           title="Localisation ABENES"
+          className="rounded-[2rem]"
         />
       </section>
     </motion.div>

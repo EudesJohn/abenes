@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight, Target, Eye, Award } from 'lucide-react';
+import { ArrowRight, Target, Eye, Award, Users, Package, Globe } from 'lucide-react';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import { team, institutionalPartners } from '../data/products';
-import { Users, Package, Globe } from 'lucide-react';
 
 function AnimatedCounter({ end, duration = 2 }) {
   const [count, setCount] = useState(0);
@@ -66,7 +65,7 @@ export default function About() {
       </section>
 
       {/* Who we are */}
-      <section className="py-24 bg-white">
+      <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <FadeIn direction="left">
@@ -91,11 +90,11 @@ export default function About() {
 
             <FadeIn direction="right">
               <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-br from-accent/10 to-medical-green/10 rounded-3xl blur-xl" />
+                <div className="absolute -inset-4 bg-gradient-to-br from-accent/10 to-medical-green/10 rounded-[2rem] blur-xl" />
                 <img
                   src="/images/WhatsApp-Image-2024-12-13-at-23.54.42-1024x684.jpeg"
                   alt="Équipe ABENES"
-                  className="relative rounded-3xl shadow-2xl w-full"
+                  className="relative rounded-[2rem] shadow-soft-xl w-full"
                 />
               </div>
             </FadeIn>
@@ -104,11 +103,11 @@ export default function About() {
       </section>
 
       {/* Vision */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center max-w-3xl mx-auto">
-              <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6 shadow-sm">
                 <Eye size={28} className="text-accent" />
               </div>
               <h2 className="font-heading text-4xl font-bold text-primary mb-6">Notre Vision</h2>
@@ -117,7 +116,7 @@ export default function About() {
               </p>
               <Link
                 to="/nos-produits"
-                className="group inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg hover:shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg hover:shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5"
               >
                 Voir Nos Produits
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -128,7 +127,7 @@ export default function About() {
       </section>
 
       {/* Mission */}
-      <section className="py-24 bg-white">
+      <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -148,8 +147,8 @@ export default function About() {
               { icon: Eye, title: 'Engagement Vers la Qualité', desc: 'Garantir des produits fiables et performants, tout en respectant les normes les plus élevées de sécurité et d\'efficacité.', color: 'from-primary to-primary-light' },
             ].map((mission, i) => (
               <StaggerItem key={i}>
-                <div className="group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 text-center h-full">
-                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${mission.color} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className="group relative bg-white rounded-[2rem] p-8 shadow-soft hover:shadow-soft-xl transition-all duration-500 border border-gray-100/80 text-center h-full hover:-translate-y-1">
+                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${mission.color} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                     <mission.icon size={28} className="text-white" />
                   </div>
                   <h3 className="font-heading text-xl font-bold text-gray-800 mb-3">{mission.title}</h3>
@@ -162,7 +161,7 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -181,18 +180,18 @@ export default function About() {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {team.map((member, i) => (
               <StaggerItem key={i}>
-                <div className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100">
-                  <div className="relative h-64 overflow-hidden">
+                <div className="group bg-white rounded-[2rem] overflow-hidden shadow-soft hover:shadow-soft-xl transition-all duration-500 border border-gray-100/80 hover:-translate-y-1">
+                  <div className="relative h-72 overflow-hidden">
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-heading text-lg font-bold text-gray-800 mb-1">{member.name}</h3>
-                    <p className="text-accent text-sm font-medium">{member.role}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="font-heading text-lg font-bold text-white mb-1">{member.name}</h3>
+                      <p className="text-accent-light text-sm font-medium">{member.role}</p>
+                    </div>
                   </div>
                 </div>
               </StaggerItem>
@@ -202,13 +201,13 @@ export default function About() {
       </section>
 
       {/* Key figures */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 animated-gradient" />
-        <div className="absolute inset-0 bg-black/20" />
+      <section className="py-28 relative overflow-hidden rounded-t-[2.5rem] mx-4 sm:mx-6 lg:mx-8 mb-8">
+        <div className="absolute inset-0 animated-gradient rounded-[2.5rem]" />
+        <div className="absolute inset-0 bg-black/20 rounded-[2.5rem]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
-              <h2 className="font-heading text-4xl font-bold text-white mb-4">Nos Chiffres Clés</h2>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Nos Chiffres Clés</h2>
             </div>
           </FadeIn>
 
@@ -219,8 +218,8 @@ export default function About() {
               { label: 'À l\'international', value: 500, icon: Globe },
             ].map((stat, i) => (
               <StaggerItem key={i}>
-                <div className="text-center p-8 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20">
-                  <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                <div className="text-center p-8 rounded-[2rem] bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 transition-all duration-300">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-4">
                     <stat.icon size={28} className="text-white" />
                   </div>
                   <div className="font-heading text-5xl md:text-6xl font-bold text-white mb-2">
@@ -235,7 +234,7 @@ export default function About() {
       </section>
 
       {/* Institutional Partners */}
-      <section className="py-24 bg-white">
+      <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -251,7 +250,7 @@ export default function About() {
           <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
             {institutionalPartners.map((partner, i) => (
               <StaggerItem key={i}>
-                <div className="group flex items-center justify-center p-6 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100 h-24">
+                <div className="group flex items-center justify-center p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-soft-lg transition-all duration-300 border border-transparent hover:border-gray-100 h-24">
                   <img
                     src={partner.logo}
                     alt={partner.name}

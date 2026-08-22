@@ -37,7 +37,7 @@ export default function Blog() {
       </section>
 
       {/* Posts */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {blogPosts.length > 0 ? (
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -45,13 +45,13 @@ export default function Blog() {
                 <StaggerItem key={post.id}>
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 h-full cursor-pointer"
+                    className="group block bg-white rounded-[2rem] overflow-hidden shadow-soft hover:shadow-soft-xl transition-all duration-500 border border-gray-100/80 h-full cursor-pointer hover:-translate-y-1"
                   >
                     <div className="relative h-56 overflow-hidden">
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     </div>
@@ -75,8 +75,8 @@ export default function Blog() {
               ))}
             </StaggerContainer>
           ) : (
-            <div className="text-center py-20 bg-white rounded-3xl">
-              <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+            <div className="text-center py-20 bg-white rounded-[2rem] shadow-soft">
+              <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
                 <FileText size={40} className="text-gray-400" />
               </div>
               <h3 className="text-xl font-semibold text-gray-800 mb-2">Bientôt disponible</h3>

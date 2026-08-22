@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, ArrowUpRight, Heart } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { categories } from '../data/products';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-primary text-white overflow-hidden">
+    <footer className="relative bg-primary text-white overflow-hidden rounded-t-[2rem]">
       {/* Decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-medical-green/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
@@ -20,12 +20,17 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Link to="/" className="flex items-center gap-3 mb-6">
-              <img
-                src="/images/logo_abanes-300x246.png"
-                alt="ABENES"
-                className="h-12 w-auto brightness-0 invert"
-              />
+            <Link to="/" className="flex items-center gap-3 mb-6 group">
+              <motion.div
+                whileHover={{ rotate: [0, -10, 10, 0] }}
+                transition={{ duration: 0.5 }}
+              >
+                <img
+                  src="/images/logo_abanes-300x246.png"
+                  alt="ABENES"
+                  className="h-12 w-auto brightness-0 invert"
+                />
+              </motion.div>
               <div>
                 <span className="text-xl font-bold font-heading block">ABENES</span>
                 <span className="text-[10px] text-white/50 tracking-widest uppercase">
@@ -66,7 +71,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="text-white/60 hover:text-accent transition-colors duration-300 text-sm flex items-center gap-1 group"
+                    className="text-white/60 hover:text-accent transition-all duration-300 text-sm flex items-center gap-1 group"
                   >
                     <ArrowUpRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                     {link.name}
@@ -91,7 +96,7 @@ export default function Footer() {
                 <li key={cat.id}>
                   <Link
                     to={`/categorie/${cat.slug}`}
-                    className="text-white/60 hover:text-accent transition-colors duration-300 text-sm flex items-center gap-1 group"
+                    className="text-white/60 hover:text-accent transition-all duration-300 text-sm flex items-center gap-1 group"
                   >
                     <ArrowUpRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                     {cat.name}
@@ -113,21 +118,27 @@ export default function Footer() {
             </h3>
             <ul className="space-y-4">
               <li>
-                <a href="tel:+2290120212574" className="flex items-start gap-3 text-white/60 hover:text-accent transition-colors group">
-                  <Phone size={18} className="mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="text-sm">+229 01 20 21 25 74</span>
+                <a href="tel:+2290120212574" className="flex items-start gap-3 text-white/60 hover:text-accent transition-all group">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-all">
+                    <Phone size={16} />
+                  </div>
+                  <span className="text-sm pt-2">+229 01 20 21 25 74</span>
                 </a>
               </li>
               <li>
-                <a href="mailto:contact@abenes.bj" className="flex items-start gap-3 text-white/60 hover:text-accent transition-colors group">
-                  <Mail size={18} className="mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="text-sm">contact@abenes.bj</span>
+                <a href="mailto:contact@abenes.bj" className="flex items-start gap-3 text-white/60 hover:text-accent transition-all group">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-all">
+                    <Mail size={16} />
+                  </div>
+                  <span className="text-sm pt-2">contact@abenes.bj</span>
                 </a>
               </li>
               <li>
                 <div className="flex items-start gap-3 text-white/60">
-                  <MapPin size={18} className="mt-0.5 flex-shrink-0" />
-                  <span className="text-sm">Cotonou Zogbo C/1881<br />06BP1280, Bénin</span>
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+                    <MapPin size={16} />
+                  </div>
+                  <span className="text-sm pt-2 whitespace-pre-line">Cotonou Zogbo C/1881{'\n'}06BP1280, Bénin</span>
                 </div>
               </li>
             </ul>

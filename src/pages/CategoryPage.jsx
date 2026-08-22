@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight, Filter, Search, AlertCircle, Package } from 'lucide-react';
+import { ChevronRight, Search, AlertCircle, Package } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import ProductCard from '../components/ProductCard';
-import { getCategoryBySlug, getSubcategoryProducts, categories } from '../data/products';
+import { getCategoryBySlug, getSubcategoryProducts } from '../data/products';
 
 export default function CategoryPage() {
   const { categorySlug, subcategorySlug } = useParams();
@@ -16,7 +16,7 @@ export default function CategoryPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+          <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
             <AlertCircle size={40} className="text-gray-400" />
           </div>
           <h1 className="text-2xl font-bold mb-4">Catégorie non trouvée</h1>
@@ -84,12 +84,12 @@ export default function CategoryPage() {
       </section>
 
       {/* Content */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-12 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar */}
             <div className="lg:w-72 flex-shrink-0">
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 sticky top-24">
+              <div className="bg-white rounded-[1.5rem] p-6 shadow-soft border border-gray-100/80 sticky top-24">
                 {/* Search */}
                 <div className="relative mb-6">
                   <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -98,7 +98,7 @@ export default function CategoryPage() {
                     placeholder="Rechercher..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-gray-50 rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                    className="input-premium pl-10"
                   />
                 </div>
 
@@ -106,7 +106,7 @@ export default function CategoryPage() {
                 <div className="space-y-1">
                   <button
                     onClick={() => setSelectedSub(null)}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${
+                    className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all ${
                       !selectedSub
                         ? 'bg-accent/10 text-accent font-medium'
                         : 'text-gray-600 hover:bg-gray-50'
@@ -118,7 +118,7 @@ export default function CategoryPage() {
                     <button
                       key={sub.id}
                       onClick={() => setSelectedSub(selectedSub === sub.slug ? null : sub.slug)}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${
+                      className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all ${
                         selectedSub === sub.slug
                           ? 'bg-accent/10 text-accent font-medium'
                           : 'text-gray-600 hover:bg-gray-50'
@@ -146,8 +146,8 @@ export default function CategoryPage() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 bg-white rounded-2xl">
-                  <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                <div className="text-center py-20 bg-white rounded-[2rem] shadow-soft">
+                  <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
                     <Package size={40} className="text-gray-400" />
                   </div>
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Aucun produit</h3>

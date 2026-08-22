@@ -54,19 +54,25 @@ export default function Navbar() {
         </div>
       </motion.div>
 
-      {/* Main navbar */}
+      {/* Main navbar - floating premium */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ type: 'spring', stiffness: 100, damping: 20 }}
         className={`sticky top-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-white/80 backdrop-blur-xl shadow-lg shadow-black/5'
-            : 'bg-white'
+            ? 'py-2'
+            : 'py-0'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+        <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-500 ${
+          isScrolled ? 'px-6 lg:px-8' : 'px-4 sm:px-6 lg:px-8'
+        }`}>
+          <div className={`flex items-center justify-between h-20 transition-all duration-500 ${
+            isScrolled
+              ? 'glass-premium rounded-2xl px-6 shadow-soft-lg'
+              : 'bg-white rounded-none'
+          }`}>
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <motion.div
@@ -100,10 +106,10 @@ export default function Navbar() {
                 >
                   <Link
                     to={link.path}
-                    className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 flex items-center gap-1 ${
+                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 flex items-center gap-1 rounded-xl ${
                       location.pathname === link.path
-                        ? 'text-accent'
-                        : 'text-gray-700 hover:text-accent'
+                        ? 'text-accent bg-accent/5'
+                        : 'text-gray-700 hover:text-accent hover:bg-gray-50'
                     }`}
                   >
                     {link.name}
@@ -111,7 +117,7 @@ export default function Navbar() {
                     {location.pathname === link.path && (
                       <motion.div
                         layoutId="navbar-indicator"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-accent to-medical-green rounded-full"
+                        className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-accent to-medical-green rounded-full"
                       />
                     )}
                   </Link>
@@ -123,14 +129,14 @@ export default function Navbar() {
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-2xl shadow-black/10 border border-gray-100 py-4 mt-2"
+                        transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                        className="absolute top-full left-0 w-80 glass-premium rounded-2xl shadow-soft-xl border border-white/40 py-4 mt-2"
                       >
                         {categories.map((cat) => (
                           <Link
                             key={cat.id}
                             to={`/categorie/${cat.slug}`}
-                            className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors group"
+                            className="flex items-center gap-3 px-4 py-3 hover:bg-accent/5 transition-all rounded-xl mx-2 group"
                           >
                             <div className="w-10 h-10 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
                               <img
@@ -149,7 +155,7 @@ export default function Navbar() {
                             </div>
                           </Link>
                         ))}
-                        <div className="border-t border-gray-100 mt-2 pt-2 px-4">
+                        <div className="border-t border-gray-100 mt-2 pt-2 px-6">
                           <Link
                             to="/nos-produits"
                             className="text-sm text-accent font-medium hover:text-accent-dark transition-colors"
@@ -168,7 +174,7 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <Link
                 to="/nous-contacter"
-                className="hidden lg:flex items-center gap-2 bg-gradient-to-r from-accent to-accent-dark text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5"
+                className="hidden lg:flex items-center gap-2 bg-gradient-to-r from-accent to-accent-dark text-white px-6 py-2.5 rounded-2xl text-sm font-semibold hover:shadow-lg hover:shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <Phone size={16} />
                 Nous contacter
@@ -192,28 +198,30 @@ export default function Navbar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="lg:hidden overflow-hidden border-t border-gray-100"
+              className="lg:hidden overflow-hidden"
             >
-              <div className="py-4 px-4 space-y-1">
-                {navLinks.map((link) => (
+              <div className="max-w-7xl mx-auto px-4 py-4">
+                <div className="glass-premium rounded-2xl p-4 space-y-1 shadow-soft-lg">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.name}
+                      to={link.path}
+                      className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                        location.pathname === link.path
+                          ? 'bg-accent/10 text-accent'
+                          : 'text-gray-700 hover:bg-gray-50'
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
                   <Link
-                    key={link.name}
-                    to={link.path}
-                    className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                      location.pathname === link.path
-                        ? 'bg-accent/10 text-accent'
-                        : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    to="/nous-contacter"
+                    className="block px-4 py-3 bg-gradient-to-r from-accent to-accent-dark text-white rounded-xl text-sm font-semibold text-center mt-4"
                   >
-                    {link.name}
+                    Nous contacter
                   </Link>
-                ))}
-                <Link
-                  to="/nous-contacter"
-                  className="block px-4 py-3 bg-gradient-to-r from-accent to-accent-dark text-white rounded-xl text-sm font-semibold text-center mt-4"
-                >
-                  Nous contacter
-                </Link>
+                </div>
               </div>
             </motion.div>
           )}

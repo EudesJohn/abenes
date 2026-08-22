@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, X, ChevronDown, Grid3X3, LayoutList, SearchX } from 'lucide-react';
+import { Search, Filter, X, ChevronDown, SearchX } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import ProductCard from '../components/ProductCard';
 import { categories, getAllProducts } from '../data/products';
@@ -88,12 +88,12 @@ export default function Products() {
       </section>
 
       {/* Catalog */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-12 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar Filters */}
             <div className={`lg:w-72 flex-shrink-0 ${showFilters ? 'block' : 'hidden lg:block'}`}>
-              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 sticky top-24">
+              <div className="bg-white rounded-[1.5rem] p-6 shadow-soft border border-gray-100/80 sticky top-24">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="font-semibold text-gray-800">Filtres</h3>
                   {hasActiveFilters && (
@@ -111,7 +111,7 @@ export default function Products() {
                     placeholder="Rechercher..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-gray-50 rounded-xl border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-sm"
+                    className="input-premium pl-10"
                   />
                 </div>
 
@@ -126,7 +126,7 @@ export default function Products() {
                             setSelectedCategory(selectedCategory === cat.slug ? null : cat.slug);
                             setSelectedSubcategory(null);
                           }}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all flex items-center justify-between ${
+                          className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all flex items-center justify-between ${
                             selectedCategory === cat.slug
                               ? 'bg-accent/10 text-accent font-medium'
                               : 'text-gray-600 hover:bg-gray-50'
@@ -148,7 +148,7 @@ export default function Products() {
                                 <button
                                   key={sub.id}
                                   onClick={() => setSelectedSubcategory(selectedSubcategory === sub.slug ? null : sub.slug)}
-                                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs transition-all ${
+                                  className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-all ${
                                     selectedSubcategory === sub.slug
                                       ? 'bg-accent/5 text-accent font-medium'
                                       : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
@@ -176,7 +176,7 @@ export default function Products() {
                 </p>
                 <button
                   onClick={() => setShowFilters(!showFilters)}
-                  className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white rounded-xl border border-gray-200 text-sm"
+                  className="lg:hidden flex items-center gap-2 px-4 py-2.5 bg-white rounded-2xl border border-gray-200 text-sm shadow-soft"
                 >
                   <Filter size={16} />
                   Filtres
@@ -191,8 +191,8 @@ export default function Products() {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20">
-                  <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                <div className="text-center py-20 bg-white rounded-[2rem] shadow-soft">
+                  <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
                     <SearchX size={40} className="text-gray-400" />
                   </div>
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Aucun produit trouvé</h3>

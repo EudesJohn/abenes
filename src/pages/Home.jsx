@@ -77,7 +77,7 @@ function SelectionCarousel() {
 
   return (
     <div className="relative">
-      <div className="overflow-hidden rounded-3xl">
+      <div className="overflow-hidden rounded-[2rem]">
         <motion.div
           className="flex gap-6"
           animate={{ x: `-${current * (100 / itemsPerView + 2)}%` }}
@@ -95,7 +95,7 @@ function SelectionCarousel() {
       <div className="flex items-center justify-center gap-4 mt-8">
         <button
           onClick={prev}
-          className="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all duration-300"
+          className="w-12 h-12 rounded-2xl border-2 border-gray-200 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all duration-300"
         >
           <ChevronLeft size={20} />
         </button>
@@ -112,7 +112,7 @@ function SelectionCarousel() {
         </div>
         <button
           onClick={next}
-          className="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all duration-300"
+          className="w-12 h-12 rounded-2xl border-2 border-gray-200 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-all duration-300"
         >
           <ChevronRight size={20} />
         </button>
@@ -179,7 +179,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6"
+                className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-2.5 mb-6"
               >
                 <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
                 <span className="text-white/80 text-sm font-medium">Fournisseur d'équipements médicaux</span>
@@ -213,14 +213,14 @@ export default function Home() {
               >
                 <Link
                   to="/a-propos"
-                  className="group inline-flex items-center gap-3 bg-white text-primary px-8 py-4 rounded-full font-semibold hover:shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:-translate-y-1"
+                  className="group inline-flex items-center gap-3 bg-white text-primary px-8 py-4 rounded-2xl font-semibold hover:shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:-translate-y-1"
                 >
                   Qui sommes-nous ?
                   <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
                   to="/nos-produits"
-                  className="group inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/20 transition-all duration-500"
+                  className="group inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-white/20 transition-all duration-500"
                 >
                   Nos produits
                   <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -235,7 +235,7 @@ export default function Home() {
             transition={{ duration: 2, repeat: Infinity }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2"
           >
-            <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+            <div className="w-7 h-11 border-2 border-white/30 rounded-full flex justify-center pt-2">
               <motion.div
                 animate={{ y: [0, 12, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
@@ -247,7 +247,7 @@ export default function Home() {
       </section>
 
       {/* Mission Section */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -267,8 +267,8 @@ export default function Home() {
               { title: 'Engagement Vers la Qualité', desc: 'Garantir des produits fiables et performants, tout en respectant les normes les plus élevées de sécurité et d\'efficacité.', color: 'from-primary to-primary-light' },
             ].map((mission, i) => (
               <StaggerItem key={i}>
-                <div className="group relative bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 h-full">
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${mission.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className="group relative bg-white rounded-[2rem] p-8 shadow-soft hover:shadow-soft-xl transition-all duration-500 border border-gray-100/80 h-full hover:-translate-y-1">
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${mission.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                     <span className="text-white font-bold text-xl font-heading">{i + 1}</span>
                   </div>
                   <h3 className="font-heading text-xl font-bold text-gray-800 mb-3">{mission.title}</h3>
@@ -281,7 +281,7 @@ export default function Home() {
       </section>
 
       {/* Why choose us */}
-      <section className="py-24 bg-white">
+      <section className="py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -297,8 +297,8 @@ export default function Home() {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {advantages.map((adv, i) => (
               <StaggerItem key={i}>
-                <div className="group text-center p-8 rounded-3xl bg-gradient-to-b from-gray-50 to-white hover:from-accent/5 hover:to-accent/10 transition-all duration-500 border border-transparent hover:border-accent/20 h-full">
-                  <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">
+                <div className="group text-center p-8 rounded-[2rem] bg-white hover:shadow-soft-xl transition-all duration-500 border border-gray-100/80 h-full hover:-translate-y-1">
+                  <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-500 shadow-sm group-hover:shadow-lg">
                     <adv.icon size={28} className="text-accent group-hover:text-white transition-colors duration-500" />
                   </div>
                   <h3 className="font-semibold text-gray-800 mb-3">{adv.title}</h3>
@@ -311,7 +311,7 @@ export default function Home() {
       </section>
 
       {/* Partners */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-12">
@@ -328,7 +328,7 @@ export default function Home() {
       </section>
 
       {/* Selection Exclusive */}
-      <section className="py-24 bg-white">
+      <section className="py-28 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -348,7 +348,7 @@ export default function Home() {
       </section>
 
       {/* Categories */}
-      <section className="py-24 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="text-center mb-16">
@@ -366,12 +366,12 @@ export default function Home() {
               <StaggerItem key={cat.id}>
                 <Link
                   to={`/categorie/${cat.slug}`}
-                  className="group block relative rounded-3xl overflow-hidden h-80 cursor-pointer"
+                  className="group block relative rounded-[2rem] overflow-hidden h-80 cursor-pointer shadow-soft hover:shadow-soft-xl transition-all duration-500 hover:-translate-y-1"
                 >
                   <img
                     src={cat.image}
                     alt={cat.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -389,9 +389,9 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 animated-gradient" />
-        <div className="absolute inset-0">
+      <section className="py-28 relative overflow-hidden rounded-t-[2.5rem] mx-4 sm:mx-6 lg:mx-8 mb-8">
+        <div className="absolute inset-0 animated-gradient rounded-[2.5rem]" />
+        <div className="absolute inset-0 rounded-[2.5rem]">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/2 translate-y-1/2" />
         </div>
@@ -405,7 +405,7 @@ export default function Home() {
             </p>
             <Link
               to="/nous-contacter"
-              className="group inline-flex items-center gap-3 bg-white text-primary px-10 py-4 rounded-full font-bold hover:shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:-translate-y-1"
+              className="group inline-flex items-center gap-3 bg-white text-primary px-10 py-4 rounded-2xl font-bold hover:shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:-translate-y-1"
             >
               Demander un devis
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />

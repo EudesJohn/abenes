@@ -12,7 +12,7 @@ export default function BlogPost() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+          <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mx-auto mb-4">
             <AlertCircle size={40} className="text-gray-400" />
           </div>
           <h1 className="text-2xl font-bold mb-4">Article non trouvé</h1>
@@ -68,13 +68,15 @@ export default function BlogPost() {
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <div className="prose prose-lg prose-gray max-w-none">
-              <p className="text-xl text-gray-600 leading-relaxed mb-8">
-                {post.excerpt}
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                {post.content}
-              </p>
+            <div className="bg-slate-50 rounded-[2rem] p-8 md:p-12 shadow-soft">
+              <div className="prose prose-lg prose-gray max-w-none">
+                <p className="text-xl text-gray-600 leading-relaxed mb-8">
+                  {post.excerpt}
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  {post.content}
+                </p>
+              </div>
             </div>
           </FadeIn>
 
@@ -85,11 +87,11 @@ export default function BlogPost() {
                 <h2 className="font-heading text-2xl font-bold text-primary mb-6">Galerie photos</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {post.gallery.map((img, i) => (
-                    <div key={i} className="relative aspect-square rounded-2xl overflow-hidden group">
+                    <div key={i} className="relative aspect-square rounded-2xl overflow-hidden group shadow-soft">
                       <img
                         src={img}
                         alt={`Photo ${i + 1}`}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                     </div>
                   ))}
