@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion';
 import { ArrowRight, Target, Eye, Award } from 'lucide-react';
 import { FadeIn, ScaleIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import { team, institutionalPartners } from '../data/products';
+import { Users, Package, Globe } from 'lucide-react';
 
 function AnimatedCounter({ end, duration = 2 }) {
   const [count, setCount] = useState(0);
@@ -213,13 +214,15 @@ export default function About() {
 
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { label: 'Clients', value: 4000, icon: '🏥' },
-              { label: 'Livraisons au Bénin', value: 2100, icon: '📦' },
-              { label: 'À l\'international', value: 500, icon: '🌍' },
+              { label: 'Clients', value: 4000, icon: Users },
+              { label: 'Livraisons au Bénin', value: 2100, icon: Package },
+              { label: 'À l\'international', value: 500, icon: Globe },
             ].map((stat, i) => (
               <StaggerItem key={i}>
                 <div className="text-center p-8 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20">
-                  <div className="text-4xl mb-4">{stat.icon}</div>
+                  <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <stat.icon size={28} className="text-white" />
+                  </div>
                   <div className="font-heading text-5xl md:text-6xl font-bold text-white mb-2">
                     +<AnimatedCounter end={stat.value} />
                   </div>

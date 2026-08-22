@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight, Filter, Search } from 'lucide-react';
+import { ChevronRight, Filter, Search, AlertCircle, Package } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import ProductCard from '../components/ProductCard';
 import { getCategoryBySlug, getSubcategoryProducts, categories } from '../data/products';
@@ -16,7 +16,9 @@ export default function CategoryPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-6xl mb-4">😢</div>
+          <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={40} className="text-gray-400" />
+          </div>
           <h1 className="text-2xl font-bold mb-4">Catégorie non trouvée</h1>
           <Link to="/nos-produits" className="text-accent hover:underline">
             Retour au catalogue
@@ -145,7 +147,9 @@ export default function CategoryPage() {
                 </div>
               ) : (
                 <div className="text-center py-20 bg-white rounded-2xl">
-                  <div className="text-6xl mb-4">📦</div>
+                  <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                    <Package size={40} className="text-gray-400" />
+                  </div>
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Aucun produit</h3>
                   <p className="text-gray-500">Aucun produit dans cette catégorie pour le moment.</p>
                 </div>

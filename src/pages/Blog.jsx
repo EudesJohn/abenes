@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { Calendar, ArrowRight, FileText } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import { blogPosts } from '../data/products';
 
@@ -45,7 +45,7 @@ export default function Blog() {
                 <StaggerItem key={post.id}>
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 h-full"
+                    className="group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 h-full cursor-pointer"
                   >
                     <div className="relative h-56 overflow-hidden">
                       <img
@@ -76,7 +76,9 @@ export default function Blog() {
             </StaggerContainer>
           ) : (
             <div className="text-center py-20 bg-white rounded-3xl">
-              <div className="text-6xl mb-4">📝</div>
+              <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                <FileText size={40} className="text-gray-400" />
+              </div>
               <h3 className="text-xl font-semibold text-gray-800 mb-2">Bientôt disponible</h3>
               <p className="text-gray-500">Notre blog sera bientôt disponible.</p>
             </div>

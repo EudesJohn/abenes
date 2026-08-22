@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, ArrowLeft, ChevronRight } from 'lucide-react';
+import { Calendar, ArrowLeft, ChevronRight, AlertCircle } from 'lucide-react';
 import { FadeIn } from '../components/AnimatedSection';
 import { blogPosts } from '../data/products';
 
@@ -12,7 +12,9 @@ export default function BlogPost() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-6xl mb-4">😢</div>
+          <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={40} className="text-gray-400" />
+          </div>
           <h1 className="text-2xl font-bold mb-4">Article non trouvé</h1>
           <Link to="/blog" className="text-accent hover:underline">
             Retour au blog

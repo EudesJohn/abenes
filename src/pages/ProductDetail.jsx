@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ChevronLeft, ChevronRight, Phone, Mail, Share2, Printer } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Phone, Mail, Share2, Printer, AlertCircle } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import ProductCard from '../components/ProductCard';
 import { getProductBySlug, getAllProducts } from '../data/products';
@@ -15,7 +15,9 @@ export default function ProductDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-6xl mb-4">😢</div>
+          <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={40} className="text-gray-400" />
+          </div>
           <h1 className="text-2xl font-bold mb-4">Produit non trouvé</h1>
           <Link to="/nos-produits" className="text-accent hover:underline">
             Retour au catalogue
@@ -77,14 +79,16 @@ export default function ProductDetail() {
                   {images.length > 1 && (
                     <>
                       <button
+                        aria-label="Image précédente"
                         onClick={() => setSelectedImage(prev => prev > 0 ? prev - 1 : images.length - 1)}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white cursor-pointer"
                       >
                         <ChevronLeft size={20} />
                       </button>
                       <button
+                        aria-label="Image suivante"
                         onClick={() => setSelectedImage(prev => prev < images.length - 1 ? prev + 1 : 0)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white cursor-pointer"
                       >
                         <ChevronRight size={20} />
                       </button>
@@ -99,13 +103,14 @@ export default function ProductDetail() {
                       <button
                         key={i}
                         onClick={() => setSelectedImage(i)}
-                        className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 ${
+                        aria-label={`Image ${i + 1} de ${product.name}`}
+                        className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer ${
                           i === selectedImage
                             ? 'border-accent shadow-lg shadow-accent/20'
                             : 'border-gray-200 hover:border-gray-300'
                         }`}
                       >
-                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <img src={img} alt={`${product.name} - Vue ${i + 1}`} className="w-full h-full object-cover" />
                       </button>
                     ))}
                   </div>
@@ -155,10 +160,10 @@ export default function ProductDetail() {
                 {/* Share */}
                 <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
                   <span className="text-sm text-gray-500">Partager :</span>
-                  <button className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all">
+                  <button aria-label="Partager le produit" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer">
                     <Share2 size={16} />
                   </button>
-                  <button className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all">
+                  <button aria-label="Imprimer la page" className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-accent hover:text-white transition-all cursor-pointer">
                     <Printer size={16} />
                   </button>
                 </div>

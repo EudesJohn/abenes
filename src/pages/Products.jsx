@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, X, ChevronDown, Grid3X3, LayoutList } from 'lucide-react';
+import { Search, Filter, X, ChevronDown, Grid3X3, LayoutList, SearchX } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/AnimatedSection';
 import ProductCard from '../components/ProductCard';
 import { categories, getAllProducts } from '../data/products';
@@ -192,7 +192,9 @@ export default function Products() {
                 </div>
               ) : (
                 <div className="text-center py-20">
-                  <div className="text-6xl mb-4">🔍</div>
+                  <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                    <SearchX size={40} className="text-gray-400" />
+                  </div>
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Aucun produit trouvé</h3>
                   <p className="text-gray-500 mb-6">Essayez de modifier vos filtres.</p>
                   <button onClick={resetFilters} className="text-accent hover:underline font-medium">

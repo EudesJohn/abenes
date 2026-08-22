@@ -366,7 +366,7 @@ export default function Home() {
               <StaggerItem key={cat.id}>
                 <Link
                   to={`/categorie/${cat.slug}`}
-                  className="group block relative rounded-3xl overflow-hidden h-80"
+                  className="group block relative rounded-3xl overflow-hidden h-80 cursor-pointer"
                 >
                   <img
                     src={cat.image}

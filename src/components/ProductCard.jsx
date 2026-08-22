@@ -12,7 +12,7 @@ export default function ProductCard({ product, index = 0 }) {
     >
       <Link
         to={`/produit/${product.slug}`}
-        className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-black/10 transition-all duration-500 border border-gray-100"
+        className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-black/10 transition-all duration-500 border border-gray-100 cursor-pointer"
       >
         {/* Image */}
         <div className="relative aspect-square overflow-hidden bg-gray-50">
